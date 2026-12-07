@@ -879,8 +879,9 @@ func splitArgs(args []string) (pos, flags []string) {
 		"provider": true, "config": true, "api-key": true,
 		"steps": true, "max-tokens": true, "temp": true, "think": true, "quiet": true,
 		"auto-compact": true, "compact-at": true, "keep-turns": true,
+		"help": true, "h": true,
 	}
-	boolFlag := map[string]bool{"think": true, "quiet": true, "auto-compact": true}
+	boolFlag := map[string]bool{"think": true, "quiet": true, "auto-compact": true, "help": true, "h": true}
 	for i := 0; i < len(args); i++ {
 		a := args[i]
 		name := strings.TrimLeft(a, "-")
@@ -1653,10 +1654,18 @@ func main() {
 	autoPtr := flag.Bool("auto-compact", true, "上下文超阈值时自动摘要压缩")
 	atPtr := flag.Int("compact-at", 60000, "自动压缩的估算 token 阈值")
 	keepPtr := flag.Int("keep-turns", 2, "压缩时保留最近几轮原文")
+	// 没有它的话 `-h` 会被当成任务文本，真的去跑一轮 agent
+	helpPtr := flag.Bool("help", false, "显示参数说明")
+	flag.BoolVar(helpPtr, "h", false, "显示参数说明（同 -help）")
 
 	pos, flags := splitArgs(os.Args[1:])
 	if err := flag.CommandLine.Parse(flags); err != nil {
 		os.Exit(2)
+	}
+	if *helpPtr {
+		flag.CommandLine.SetOutput(os.Stdout)
+		flag.Usage()
+		os.Exit(0)
 	}
 
 	task := *taskPtr

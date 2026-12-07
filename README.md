@@ -139,6 +139,7 @@ miniagent "编译并运行（gcc -Wall -Wextra -o t.exe t.c sum.c），输出应
 | `-auto-compact` | 上下文超阈值时自动摘要压缩，默认 true |
 | `-compact-at` | 自动压缩的估算 token 阈值，默认 60000 |
 | `-keep-turns` | 压缩时保留最近几轮原文，默认 2 |
+| `-h` / `-help` | 打印参数说明 |
 
 ## 接入外部模型（DeepSeek 等）
 
