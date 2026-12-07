@@ -1,0 +1,41 @@
+{
+  "default": "local",
+  "providers": {
+    "local": {
+      "url": "http://127.0.0.1:8080/v1/chat/completions",
+      "model": "minicpm5-q4km",
+      "temperature": 0.2,
+      "max_tokens": 900,
+      "think": false,
+      "think_mode": "template"
+    },
+    "deepseek": {
+      "url": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-chat",
+      "api_key": "env:DEEPSEEK_API_KEY",
+      "temperature": 0.2,
+      "max_tokens": 4096,
+      "think_mode": "none",
+      "stream_usage": true,
+      "timeout_sec": 120
+    },
+    "deepseek-r1": {
+      "url": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-reasoner",
+      "api_key": "env:DEEPSEEK_API_KEY",
+      "temperature": 0.2,
+      "max_tokens": 8192,
+      "think_mode": "none",
+      "stream_usage": true,
+      "timeout_sec": 300
+    },
+    "ollama": {
+      "url": "http://127.0.0.1:11434/v1/chat/completions",
+      "model": "qwen2.5-coder:7b",
+      "temperature": 0.2,
+      "max_tokens": 2048,
+      "think_mode": "none",
+      "timeout_sec": 180
+    }
+  }
+}

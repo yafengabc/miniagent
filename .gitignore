@@ -1,0 +1,11 @@
+# 构建产物
+miniagent.exe
+*.exe
+*.dll
+
+# 运行期文件
+*.log
+.workbuddy/
+
+# 本地覆盖的端点配置（含明文 key 的那份不要提交）
+miniagent.local.json
