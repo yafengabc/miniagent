@@ -6,6 +6,8 @@
 
 LLM 端点是配置项：默认连本地 llama-server，也可以一个 `/provider` 切到 DeepSeek / OpenAI / OpenRouter / Ollama 这类 OpenAI 兼容端点。
 
+实现细节（模块边界、流式解析、复读检测、压缩算法、每个坑的根因）见 **[DESIGN.md](DESIGN.md)**。本文只讲怎么用。
+
 ```
 cd D:\Projects\goc
 D:\llm-deploy\miniagent\miniagent.exe
@@ -378,6 +380,7 @@ src.c:12:9: error: 's' undeclared (first use in this function)
 
 | 文件 | 内容 |
 |---|---|
+| `DESIGN.md` | 实现文档：架构、协议解析、循环不变式、工具/上下文/配置设计、实测数据、扩展指南 |
 | `main.go` | 协议结构、流式请求、read/write/edit/run/ls 实现、一轮任务的主循环、REPL 与斜杠命令 |
 | `llmconfig.go` | 端点配置：JSON 读写、provider 切换、密钥/环境变量解析、请求体拼装（思考参数/usage/自定义 body） |
 | `miniagent.json` | 端点配置本体（内置 `local` / `deepseek` / `deepseek-r1` / `ollama` 四个模板） |
